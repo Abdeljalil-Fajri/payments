@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
 @RestController
-@RequestMapping("/api/v1/beneficiaries")
+@RequestMapping("/payments/beneficiaries")
 public class BeneficiaryController {
     private final BeneficiaryService service;
 
@@ -17,13 +17,13 @@ public class BeneficiaryController {
     // the authenticated user (JWT) when we add Spring Security.
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Response add(@RequestHeader("X-Customer-Id") UUID customerId,
+    public Response add(@RequestHeader("X-User-Id") UUID customerId,
                         @Valid @RequestBody CreateRequest req) {
         return service.add(customerId, req);
     }
 
     @GetMapping
-    public List<Response> list(@RequestHeader("X-Customer-Id") UUID customerId) {
+    public List<Response> list(@RequestHeader("X-User-Id") UUID customerId) {
         return service.list(customerId);
     }
 }

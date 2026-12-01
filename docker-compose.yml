@@ -1,10 +1,27 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: payments
+      POSTGRES_USER: payments
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
 
-  services:
-    db:
-      image: postgres:16
-      environment:
-        POSTGRES_DB: payments
-        POSTGRES_USER: payments
-        POSTGRES_PASSWORD: ${DB_PASSWORD}
-      ports:
-        - "5432:5432"
+  payments:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/payments
+      DB_USER: payments
+      DB_PASSWORD: ${DB_PASSWORD}
+      SPRING_PROFILES_ACTIVE: dev
+    ports:
+      - "8085:8080"
+    networks:
+      - default
+      - gateway-net
+
+networks:
+  gateway-net:
+    external: true
+    name: banking-network-local

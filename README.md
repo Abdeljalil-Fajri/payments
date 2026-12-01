@@ -59,10 +59,3 @@ curl http://localhost:8085/actuator/health
 ```
 
 Flyway crée les tables au démarrage. Le Swagger est actif avec `SPRING_PROFILES_ACTIVE=dev`.
-
-## Limites connues
-
-- Les comptes sont dans la base de ce service ; le Gateway laisse penser que Core Banking devrait les porter.
-- Les codes d'erreur (ex. 422 pour solde insuffisant) restent à aligner avec le contrat commun de l'équipe.
-- Pas encore de test de concurrence (verrouillage des comptes non prouvé par un test).
-- Le pipeline Jenkins (Gitleaks, Semgrep, Trivy) a été exécuté à la main, pas sur un serveur Jenkins.
